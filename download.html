@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Download Verification Data</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2fbf9;
+      padding: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.08);
+    }
+
+    h2 {
+      color: #00a97a;
+      margin-bottom: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+
+    th {
+      background: #00a97a;
+      color: #fff;
+    }
+
+    select, button {
+      padding: 8px 12px;
+      margin: 8px 0;
+    }
+
+    img {
+      width: 60px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 768px) {
+      table {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ================= SUMMARY ================= -->
+<div class="card">
+  <h2>Verification Center Summary</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>S.N</th>
+        <th>Verification Center</th>
+        <th>Only Face Matched</th>
+        <th>Only Finger Matched</th>
+        <th>Both Matched</th>
+        <th>Both Not Matched</th>
+      </tr>
+    </thead>
+    <tbody id="summaryTable"></tbody>
+  </table>
+</div>
+
+<!-- ================= DETAIL ================= -->
+<div class="card">
+  <h2>Center Wise Details</h2>
+
+  <select id="centerSelect"></select>
+  <button onclick="downloadCSV()">Download</button>
+  <button onclick="window.print()">Print</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Roll</th>
+        <th>Verification Time</th>
+        <th>Exam Pic</th>
+        <th>Verification Pic</th>
+        <th>Exam Finger</th>
+        <th>Verification Finger</th>
+      </tr>
+    </thead>
+    <tbody id="detailTable"></tbody>
+  </table>
+</div>
+
+<script type="module" src="download.js"></script>
+</body>
+</html>

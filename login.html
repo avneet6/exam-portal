@@ -1,0 +1,222 @@
+<!--login.html-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biometric Portal Login</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+          crossorigin="anonymous"/>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8f7f4, #f4fbfa);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ================= CONTAINER ================= */
+
+        .login-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 420px;
+            background: #fff;
+            border-radius: 10px;
+            padding: 30px 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        /* ================= HEADING ================= */
+
+        .login-heading h1 {
+            text-align: center;
+            color: #00bf92;
+            margin-bottom: 25px;
+            font-size: 28px;
+            position: relative;
+        }
+
+        .login-heading h1::after {
+            content: "";
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: #00bf92;
+            margin-top: 8px;
+        }
+
+        /* ================= FORM ================= */
+
+        .input-group {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        .login-input {
+            width: 100%;
+            height: 44px;
+            padding: 0 44px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            outline-color: #00bf92;
+        }
+
+        .input-group i {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+
+        .input-group .fa-user,
+        .input-group .fa-key {
+            left: 14px;
+        }
+
+        .input-group .fa-eye,
+        .input-group .fa-eye-slash {
+            right: 14px;
+            cursor: pointer;
+        }
+
+        /* ================= BUTTON ================= */
+
+        .login-input-btn {
+            width: 100%;
+            height: 44px;
+            border: none;
+            border-radius: 6px;
+            background: #00bf92;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-input-btn:hover {
+            background: #009f7a;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .developer {
+            text-align: center;
+            padding: 12px;
+            font-size: 13px;
+            color: #444;
+        }
+
+        .developer a {
+            color: #00bf92;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 480px) {
+            .login-box {
+                padding: 25px 18px;
+            }
+
+            .login-heading h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-main">
+    <div class="login-box">
+
+        <div class="login-heading">
+            <h1>Biometric Portal Login</h1>
+        </div>
+
+        <form onsubmit="login(event)">
+
+            <div class="input-group">
+                <input type="text" class="login-input" id="username"
+                       placeholder="Username" required>
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="input-group">
+                <input type="password" class="login-input" id="password"
+                       placeholder="Password" required>
+                <i class="fa-solid fa-key"></i>
+                <i class="fa-solid fa-eye" id="toggleEye"></i>
+            </div>
+
+            <button type="submit" class="login-input-btn">Login</button>
+
+        </form>
+
+    </div>
+</div>
+
+<div class="developer">
+    ©2025 Website Designed & Developed By
+    <a href="https://www.sortcore.in" target="_blank">Sortcore Technology</a>
+</div>
+
+<!-- ================= SCRIPT ================= -->
+
+<script type="module">
+import { auth } from "./firebase.js";
+import { signInWithEmailAndPassword } from
+"https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+
+window.login = async function (e) {
+    e.preventDefault();
+
+    const email = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    try {
+        await signInWithEmailAndPassword(auth, email, password);
+        window.location.href = "dashboard.html";
+    } catch (error) {
+        console.error(error.code, error.message);
+
+        if (error.code === "auth/user-not-found") {
+            alert("User does not exist");
+        } else if (error.code === "auth/wrong-password") {
+            alert("Wrong password");
+        } else if (error.code === "auth/invalid-email") {
+            alert("Invalid email format");
+        } else {
+            alert(error.message);
+        }
+    }
+};
+</script>
+
+
+
+</body>
+</html>

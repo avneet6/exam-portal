@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verify Exam Data</title>
+
+<style>
+/* ================= RESET & ROOT ================= */
+:root {
+  --primary: #0aa06e;
+  --secondary: #0069d9;
+  --bg: #eef2f6;
+  --card: #ffffff;
+  --text: #2c2c2c;
+  --border: #dcdfe4;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 14px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ================= HEADER ================= */
+h2 {
+  margin-bottom: 14px;
+  color: var(--primary);
+  font-size: clamp(18px, 2.5vw, 24px);
+}
+
+/* ================= FILTER BAR ================= */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  background: var(--card);
+  padding: 14px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  margin-bottom: 18px;
+}
+
+.filters select,
+.filters input,
+.filters button {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  width: 100%;
+}
+
+.filters button {
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.filters button:first-of-type {
+  background: var(--primary);
+}
+
+.filters button:last-of-type {
+  background: var(--secondary);
+}
+
+.filters button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+/* ================= TABLE WRAPPER ================= */
+.table-wrap {
+  background: var(--card);
+  border-radius: 12px;
+  overflow-x: auto;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+/* ================= TABLE ================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+thead {
+  background: var(--primary);
+  color: #fff;
+}
+
+thead th {
+  padding: 12px;
+  font-size: 14px;
+  text-align: center;
+}
+
+tbody td {
+  padding: 11px;
+  font-size: 14px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+tbody tr:hover {
+  background: #eef7ff;
+}
+
+/* ================= LINKS & BADGES ================= */
+.center-link,
+.roll-link {
+  color: var(--secondary);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.center-link:hover,
+.roll-link:hover {
+  text-decoration: underline;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge.green {
+  background: #e6f6ee;
+  color: #0a7c5a;
+}
+
+.badge.red {
+  background: #fdecea;
+  color: #c0392b;
+}
+
+/* ================= MODAL ================= */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  z-index: 1000;
+  padding: 12px;
+}
+
+.modal-content {
+  background: var(--card);
+  border-radius: 12px;
+  max-width: 1200px;
+  margin: auto;
+  padding: 14px;
+  max-height: 92vh;
+  overflow: auto;
+  position: relative;
+}
+
+.modal-content h3 {
+  margin: 6px 0 12px;
+  font-size: 18px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 22px;
+  cursor: pointer;
+  color: #666;
+}
+
+.modal-close:hover {
+  color: #000;
+}
+
+/* ================= IMAGES ================= */
+img.thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+
+.no-image {
+  font-size: 12px;
+  color: #999;
+}
+
+/* ================= IMAGE PREVIEW ================= */
+#imagePreview {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#imagePreview img {
+  max-width: 92%;
+  max-height: 92%;
+  border-radius: 10px;
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+@media (max-width: 768px) {
+
+  table {
+    min-width: unset;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tbody tr {
+    display: block;
+    margin: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+
+  tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 13px;
+  }
+
+  tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #555;
+    margin-right: 10px;
+  }
+}
+
+/* ================= PRINT ================= */
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .filters,
+  .modal-close {
+    display: none !important;
+  }
+
+  table {
+    min-width: unset;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Verify Exam Data</h2>
+
+<!-- ================= FILTER ================= -->
+<div class="filters">
+  <select id="examSelect">
+    <option value="">Select Center</option>
+  </select>
+
+  <input type="date" id="dateSelect">
+
+  <button onclick="loadVerify()">Get Details</button>
+  <button onclick="downloadReport()">Download Report</button>
+</div>
+
+<!-- ================= SUMMARY ================= -->
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>S.N</th>
+      <th>Center</th>
+      <th>Face</th>
+      <th>Finger</th>
+      <th>Both</th>
+      <th>Not Matched</th>
+    </tr>
+  </thead>
+  <tbody id="centerTable"></tbody>
+</table>
+</div>
+
+<!-- ================= DETAIL MODAL ================= -->
+<div id="detailModal" class="modal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal()">×</span>
+
+    <h3>Center Details</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Roll</th>
+            <th>Time</th>
+            <th>Exam Pic</th>
+            <th>Verify Pic</th>
+            <th>Exam Finger</th>
+            <th>Verify Finger</th>
+            <th>Print</th>
+          </tr>
+        </thead>
+        <tbody id="detailTable"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ================= IMAGE PREVIEW ================= -->
+<div id="imagePreview" onclick="closeImage()">
+  <img id="previewImg">
+</div>
+
+<script type="module" src="verify.js"></script>
+
+<script>
+function closeModal() {
+  document.getElementById("detailModal").style.display = "none";
+}
+function showImage(src) {
+  document.getElementById("previewImg").src = src;
+  document.getElementById("imagePreview").style.display = "flex";
+}
+function closeImage() {
+  document.getElementById("imagePreview").style.display = "none";
+}
+</script>
+
+</body>
+</html>

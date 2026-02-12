@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Exam Data</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #eefaf7;
+      padding: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      color: #00a884;
+      margin-bottom: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+
+    th {
+      background: #00a884;
+      color: #fff;
+    }
+
+    img {
+      width: 80px;
+      border-radius: 4px;
+    }
+
+    select {
+      padding: 8px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- SUMMARY -->
+<div class="card">
+  <h2>Exam Summary</h2>
+  <p>Date: <span id="date"></span></p>
+  <p>Total: <span id="total"></span></p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>S.N</th>
+        <th>Exam Center</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody id="centerSummary"></tbody>
+  </table>
+</div>
+
+<!-- CENTER DATA -->
+<div class="card">
+  <h2>Center Wise Data</h2>
+
+  <select id="centerSelect"></select>
+
+  <table>
+    <thead>
+      <tr>
+        <th>S.N</th>
+        <th>Roll No</th>
+        <th>Exam Pic</th>
+        <th>Fingerprint</th>
+      </tr>
+    </thead>
+    <tbody id="studentTable"></tbody>
+  </table>
+</div>
+
+<script type="module" src="exam.js"></script>
+
+</body>
+</html>

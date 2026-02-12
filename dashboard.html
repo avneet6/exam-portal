@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+
+<!-- Font Awesome -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e8f7f4, #f4fbfa);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== Dashboard Card ===== */
+.dashboard {
+  width: 100%;
+  max-width: 900px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 30px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+/* ===== Header ===== */
+.dashboard h2 {
+  text-align: center;
+  color: #00bf92;
+  font-size: 28px;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.dashboard h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: #00bf92;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* ===== Button Grid ===== */
+.dashboard-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+/* ===== Buttons ===== */
+.dashboard-actions button {
+  height: 110px;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  background: #00bf92;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: 0.3s ease;
+}
+
+.dashboard-actions button i {
+  font-size: 28px;
+}
+
+.dashboard-actions button:hover {
+  background: #009f7a;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ===== Logout Button ===== */
+.logout {
+  background: #e74c3c !important;
+}
+
+.logout:hover {
+  background: #c0392b !important;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 500px) {
+  .dashboard {
+    padding: 22px;
+  }
+
+  .dashboard h2 {
+    font-size: 24px;
+  }
+
+  .dashboard-actions button {
+    height: 90px;
+    font-size: 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+  <h2>Admin Dashboard</h2>
+
+  <div class="dashboard-actions">
+    <button onclick="go('exam.html')">
+      <i class="fa-solid fa-clipboard-list"></i>
+      Exam
+    </button>
+
+    <button onclick="go('download.html')">
+      <i class="fa-solid fa-download"></i>
+      Download
+    </button>
+
+    <button onclick="go('verify.html')">
+      <i class="fa-solid fa-user-check"></i>
+      Verify
+    </button>
+
+    <button class="logout" onclick="logout()">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      Logout
+    </button>
+  </div>
+</div>
+
+<!-- ===== Script ===== -->
+<script type="module">
+import { auth } from "./firebase.js";
+import { signOut } from
+"https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+
+window.go = page => location.href = page;
+
+window.logout = () => {
+  signOut(auth).then(() => location.href = "login.html");
+};
+</script>
+
+</body>
+</html>
